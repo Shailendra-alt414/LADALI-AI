@@ -11,6 +11,7 @@ jobs:
         with:
           flutter-version: '3.22.0'
           channel: 'stable'
+          java-version: '17'
       - run: flutter create . --platforms=android --org com.ladali.ai --project-name ladali_ai
       - run: flutter pub get
       - run: flutter build apk --release
