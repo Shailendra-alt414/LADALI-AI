@@ -11,6 +11,9 @@ jobs:
         with:
           flutter-version: '3.22.0'
           channel: 'stable'
+      - run: cp lib/main.dart /tmp/main_backup.dart
+      - run: flutter create . --platforms=android --org com.ladali.ai --project-name ladali_ai
+      - run: cp /tmp/main_backup.dart lib/main.dart
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
